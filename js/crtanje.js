@@ -66,8 +66,10 @@ Z 1F01020408101F
 ( 02040808080402
 ) 08040202020408
 % 18190204081303
-* 000A1F1F0E0400`.split('\n').forEach(l => { const [k, h] = [l[0], l.slice(2)]; FONT[k] = h.match(/../g).map(x => parseInt(x, 16)); });
-const KVAKE = { 'Č': ['C', 0x0A, 0x04], 'Ž': ['Z', 0x0A, 0x04], 'Š': ['S', 0x0A, 0x04], 'Ć': ['C', 0x02, 0x04] };
+* 000A1F1F0E0400
+# 0A1F0A0A0A1F0A
+_ 0000000000001F`.split('\n').forEach(l => { const [k, h] = [l[0], l.slice(2)]; FONT[k] = h.match(/../g).map(x => parseInt(x, 16)); });
+const KVAKE = { 'Č': ['C', 0x0A, 0x04], 'Ž': ['Z', 0x0A, 0x04], 'Š': ['S', 0x0A, 0x04], 'Ć': ['C', 0x02, 0x04], 'Ä': ['A', 0x0A, 0], 'Ö': ['O', 0x0A, 0], 'Ü': ['U', 0x0A, 0] };
 
 const textW = (s, sc = 1) => (s.length * 6 - 1) * sc;
 function T(s, x, y, c = '#fff', { a = 'l', sc = 1, sh } = {}) {

@@ -255,8 +255,8 @@ IGRE.traktor = () => {
     g.x += clamp(X[g.tr] - g.x, -330 * dt, 330 * dt);
     g.t -= dt * v;
     if (g.t <= 0 && g.put < g.cilj - 1.3) {
-      g.t = 0.88; const slob = irnd(0, 2), dva = Math.random() < 0.45;
-      const trake = [0, 1, 2].filter(i => i !== slob); (dva ? trake : [pick(trake.concat(g.tr === slob ? [] : [g.tr]))]).forEach(i => g.o.push({ i, y: 20, vr: pick(['kokos', 'rupa', 'bala']) }));
+      g.t = 0.88; const slob = Math.random() < 0.65 ? pick([0, 1, 2].filter(i => i !== g.tr)) : irnd(0, 2), dva = Math.random() < 0.45;
+      const trake = [0, 1, 2].filter(i => i !== slob); (dva ? trake : [g.tr !== slob ? g.tr : pick(trake)]).forEach(i => g.o.push({ i, y: 20, vr: pick(['kokos', 'rupa', 'bala']) }));
     }
     for (const p of g.o) {
       p.y += 165 * v * dt;

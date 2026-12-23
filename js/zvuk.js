@@ -27,12 +27,28 @@ const Zvuk = {
     if (ko === 'krava') { t(150, 0.35, 'sawtooth', 0.1, 0, 40); t(190, 0.6, 'sawtooth', 0.1, 0.3, -90); }
     else if (ko === 'pijetao') { t(600, 0.1, 'sawtooth', 0.06, 0, 200); t(700, 0.1, 'sawtooth', 0.06, 0.13, 200); t(800, 0.18, 'sawtooth', 0.07, 0.26, 400); t(1200, 0.5, 'sawtooth', 0.07, 0.44, -700); }
     else if (ko === 'koza') for (let i = 0; i < 9; i++) t(i % 2 ? 430 : 360, 0.07, 'sawtooth', 0.08, i * 0.06);
+    else if (ko === 'golub') for (let i = 0; i < 4; i++) t(330, 0.16, 'sine', 0.14, i * 0.2, i % 2 ? -110 : 60);
+    else if (ko === 'lebdi') t(200, 1, 'sine', 0.12, 0, 900);
+    else if (ko === 'sfinga') [220, 233, 277, 233, 220].forEach((f, i) => t(f, 0.2, 'sawtooth', 0.06, i * 0.16));
+    else if (ko === 'patka') [0, 0.16].forEach(a => t(420, 0.12, 'sawtooth', 0.12, a, -160));
+    else if (ko === 'medvjed') { t(90, 0.7, 'sawtooth', 0.16, 0, -45); t(70, 0.5, 'sawtooth', 0.12, 0.75, 30); }
+    else if (ko === 'dino') { t(300, 0.9, 'sawtooth', 0.16, 0, -250); t(180, 0.9, 'square', 0.08, 0.05, -140); }
+    else if (ko === 'guzva') [0, 0.18, 0.5, 0.6].forEach((a, i) => t([370, 370, 440, 310][i], 0.15, 'sawtooth', 0.08, a));
+    else if (ko === 'policajac') for (let i = 0; i < 4; i++) t(i % 2 ? 620 : 840, 0.22, 'square', 0.05, i * 0.22);
+    else if (ko === 'velikakokos') for (let i = 0; i < 6; i++) t(i === 5 ? 700 : 480, i === 5 ? 0.3 : 0.06, 'sawtooth', 0.08, i * 0.11, i === 5 ? 300 : -100);
+    else if (ko === 'mjesec') { t(80, 1.4, 'sine', 0.4, 0, -40); t(400, 1.2, 'sine', 0.07, 0, -300); }
+    else if (ko === 'djkrava') { [0, 0.25, 0.5, 0.75].forEach(a => t(100, 0.12, 'triangle', 0.4, a, -60)); t(150, 0.4, 'sawtooth', 0.09, 0.1, 60); t(210, 0.5, 'sawtooth', 0.09, 0.5, -90); }
+    else if (ko === 'pusaci') [0, 0.16, 0.45, 0.6].forEach(a => t(170, 0.12, 'sawtooth', 0.13, a, -70));
+    else if (ko === 'mrtvoauto') { for (let i = 0; i < 7; i++) t(80 + (i % 2) * 25, 0.07, 'sawtooth', 0.13, i * 0.1); t(120, 0.5, 'sawtooth', 0.14, 0.75, -80); }
+    else if (ko === 'nijemac') [130, 392, 392, 98, 370, 370].forEach((f, i) => t(f, 0.12, i % 3 ? 'square' : 'triangle', i % 3 ? 0.05 : 0.3, i * 0.15));
     else if (ko === 'nlo') for (let i = 0; i < 6; i++) t(i % 2 ? 900 : 500, 0.12, 'sine', 0.1, i * 0.1, i % 2 ? -400 : 400);
     else if (ko === 'traktorista') for (let i = 0; i < 9; i++) t(70 + i * 5, 0.06, 'sawtooth', 0.11, i * 0.075);
     else if (ko === 'vitez') { t(130, 0.5, 'sawtooth', 0.1, 0, -70); [392, 523, 659].forEach((f, i) => t(f, 0.14, 'square', 0.05, 0.5 + i * 0.13)); }
     else if (ko === 'zena') { t(500, 0.12, 'sine', 0.12, 0, 700); t(1200, 0.22, 'sine', 0.12, 0.15, -700); }
     else { t(1000, 0.12); }
   },
+  kvak() { this.lik('patka'); },
+  prijava() { this.tone(520, 0.09, 'sine', 0.14); this.tone(780, 0.14, 'sine', 0.14, 0.1); },
   bum() { this.tone(110, 0.9, 'sine', 0.5, 0, -75); this.tone(55, 1.1, 'triangle', 0.4); },
   // jednostavna petlja, A-mol
   tick(brzo) {
